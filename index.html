@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Removiendo Escombros - La Casa de Juanita</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <style>
+        /* Agregamos scroll-behavior para un desplazamiento suave en toda la página */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Lora', serif;
+            /* Textura de fondo sutil */
+            background-image: url('https://www.transparenttextures.com/patterns/concrete-wall.png');
+            background-color: #FDF8F0; 
+        }
+        h1, h2, h3 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+        }
+        .brand-text {
+            color: #D97706; /* Naranja-ámbar para la marca */
+        }
+        .reflection-card {
+            background-color: #FEF3C7; /* Amarillo pálido */
+            border-left: 5px solid #FBBF24; /* Borde de acento amarillo */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .reflection-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .slogan {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+        }
+        /* Efecto Parallax para la cabecera */
+        .parallax-header {
+            background-image: url('https://images.unsplash.com/photo-1528563384349-8c48a5843b67?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+        /* Acordeón */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary .arrow-down { transform: rotate(180deg); }
+        /* Mapa Mental */
+        .mindmap-center { background-color: #1e3a8a; color: white; border-radius: 50%; width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 1.25rem; font-weight: bold; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .mindmap-branch { border: 2px solid #93c5fd; background-color: #eff6ff; border-radius: 0.75rem; padding: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+        .mindmap-branch h4 { color: #1d4ed8; }
+        /* Oración */
+        .prayer-section { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: #eff6ff; border-radius: 0.75rem; padding: 2.5rem; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1); }
+        /* Letra Capital */
+        .drop-cap::first-letter {
+            color: #D97706;
+            font-size: 4.5em;
+            font-family: 'Lora', serif;
+            font-weight: bold;
+            float: left;
+            line-height: 0.7;
+            padding-right: 0.15em;
+            padding-top: 0.1em;
+        }
+        /* Animación de Fade-in */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-stone-800">
+
+    <!-- Contenedor Principal -->
+    <div class="max-w-4xl mx-auto">
+
+        <!-- 1. Portada con Parallax -->
+        <div id="slide-1" class="parallax-header rounded-lg shadow-lg mb-12">
+            <header class="text-center py-16 md:py-24 px-4 bg-white/80 backdrop-blur-sm rounded-lg border-b-8 border-amber-600">
+                <img src="https://i.imgur.com/dDYOrEm.png" alt="Logo de La Casa de Juanita" class="mx-auto w-32 h-32 md:w-40 md:h-40 object-contain mb-4">
+                <h3 class="slogan brand-text text-xl md:text-2xl uppercase tracking-widest">La Casa de Juanita</h3>
+                <h1 class="text-5xl md:text-7xl font-black my-4 text-stone-900">Removiendo Escombros</h1>
+                <p class="slogan text-2xl md:text-3xl text-stone-600">Fe con Propósito</p>
+                <div class="mt-6 text-lg italic text-stone-600 max-w-2xl mx-auto">
+                    <p>"...y perdónanos nuestros pecados, así como hemos perdonado a los que pecan contra nosotros."</p>
+                    <p class="font-bold not-italic mt-1">- Mateo 6:12 (NTV) -</p>
+                </div>
+                <div class="text-center mt-12">
+                    <button data-target="#slide-2" class="advance-btn bg-amber-600 text-white rounded-full p-4 hover:bg-amber-700 transition shadow-lg animate-bounce">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                </div>
+            </header>
+        </div>
+        
+        <!-- Slide 2: Video -->
+        <section id="slide-2" class="mb-12 px-4 fade-in-section">
+            <h2 class="text-3xl md:text-4xl text-center mb-6 brand-text">Un Momento para Reflexionar</h2>
+            <div class="max-w-3xl mx-auto bg-white p-4 rounded-lg shadow-xl">
+                <!-- Contenedor para mantener el aspect ratio 16:9 -->
+                <div class="relative h-0" style="padding-bottom: 56.25%;">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full rounded-md" 
+                        src="https://www.youtube.com/embed/T0Gx2ywHizQ" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <button data-target="#slide-3" class="advance-btn bg-amber-600 text-white rounded-full p-4 hover:bg-amber-700 transition shadow-lg animate-bounce">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Separador Artístico 1 -->
+        <div id="slide-3" class="my-16 text-center fade-in-section">
+            <svg width="150" height="20" viewBox="0 0 150 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto">
+                <path d="M0 10H50L60 2L70 18L80 5L90 15L100 0L110 20L120 8L130 13L150 10" stroke="#D97706" stroke-width="2"/>
+            </svg>
+        </div>
+
+        <!-- 2. Rompiendo el Hielo -->
+        <section id="slide-4" class="mb-12 px-4 fade-in-section">
+            <h2 class="text-3xl md:text-4xl text-center mb-6 brand-text flex items-center justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 00-6 6v3.586l-1.707 1.707A1 1 0 003 15v4a1 1 0 001 1h12a1 1 0 001-1v-4a1 1 0 00-.293-.707L16 11.586V8a6 6 0 00-6-6zM8 18c0 1.105 1.007 2 2.236 2a2.24 2.24_0 002.236-2h-4.472z"/></svg>
+                La Historia del Hacha Prestada
+            </h2>
+            <div class="bg-white p-8 rounded-lg shadow-xl text-lg leading-relaxed space-y-4">
+                <img src="https://i.imgur.com/7iBnLOn.png" alt="Leñador afilando su hacha" class="w-full sm:w-1/3 sm:max-w-[200px] sm:float-left sm:mr-6 mb-4 rounded-lg shadow-md">
+                <p class="drop-cap">Había una vez dos leñadores que competían para ver quién cortaba más árboles. Uno era joven y lleno de vigor; el otro, mayor y con experiencia. El primer día, el joven cortó 15 árboles, mientras que el mayor solo 10. Animado, el joven se propuso superarse.</p>
+                <p>Al día siguiente, trabajó sin descanso, pero solo cortó 12 árboles. El leñador mayor, tranquilamente, cortó 11. El tercer día, frustrado y exhausto, el joven apenas logró cortar 7, mientras que el mayor, con una sonrisa, cortó 10 de nuevo.</p>
+                <p>Molesto, el joven se acercó al anciano: "¡No lo entiendo! Trabajo más duro, no descanso y cada día corto menos. ¿Cuál es tu secreto?".</p>
+                <p>El anciano le respondió: <strong class="brand-text text-xl">"Hijo, ¿cuándo fue la última vez que afilaste tu hacha?"</strong>. El joven contestó: "No he tenido tiempo, ¡estaba demasiado ocupado cortando árboles!". El anciano sonrió y dijo: "Ese es el secreto. Yo dedico tiempo a afilar mi hacha, por eso, con menos esfuerzo, mi trabajo rinde más."</p>
+            </div>
+            <div class="mt-8 text-center italic text-xl text-stone-600">
+                <p>A veces, el rencor y el dolor no sanado son como un hacha mellada. Hoy vamos a afilar nuestra hacha.</p>
+            </div>
+            <div class="text-center mt-12">
+                <button data-target="#slide-5" class="advance-btn bg-amber-600 text-white rounded-full p-4 hover:bg-amber-700 transition shadow-lg animate-bounce">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Separador Artístico 2 -->
+        <div id="slide-5" class="my-16 text-center fade-in-section">
+            <svg width="100" height="20" viewBox="0 0 100 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto">
+                 <path d="M5 10 Q 25 18, 50 10 T 95 10" stroke="#a8a29e" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        
+         <section id="slide-6" class="mb-12 px-4 text-center fade-in-section">
+             <h2 class="text-3xl md:text-4xl mb-6 brand-text flex items-center justify-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>Los Escombros del Corazón</h2>
+             <p class="text-xl leading-relaxed mb-8 max-w-3xl mx-auto">La petición 'Perdona nuestras ofensas' es desafiante porque antes de poder perdonar, debemos tener el valor de mirar hacia adentro y remover los escombros acumulados. Hoy hablaremos de:</p>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left text-lg">
+                 <div class="bg-white p-6 rounded-lg shadow-lg flex items-center gap-4 transition-transform hover:scale-105 duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><div><strong>El Dolor:</strong> La herida inicial.</div></div>
+                 <div class="bg-white p-6 rounded-lg shadow-lg flex items-center gap-4 transition-transform hover:scale-105 duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg><div><strong>Paradigmas:</strong> Las "verdades" que construimos.</div></div>
+                 <div class="bg-white p-6 rounded-lg shadow-lg flex items-center gap-4 transition-transform hover:scale-105 duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-yellow-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3-3m0 0l3 3m-3-3v8m0-13a9 9 0 110 18 9 9 0 010-18z" /></svg><div><strong>Ego y Orgullo:</strong> Los guardianes del dolor.</div></div>
+                 <div class="bg-white p-6 rounded-lg shadow-lg flex items-center gap-4 transition-transform hover:scale-105 duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg><div><strong>Barreras:</strong> Los muros que nos separan.</div></div>
+             </div>
+             <p class="mt-8 text-lg italic">Para entender cómo se forman, debemos ver sus cimientos. Viajemos a las raíces de Jacob y Esaú.</p>
+             <div class="text-center mt-12"><button data-target="#slide-7" class="advance-btn bg-amber-600 text-white rounded-full p-4 hover:bg-amber-700 transition shadow-lg animate-bounce"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button></div>
+         </section>
+
+         <div id="slide-7" class="my-16 text-center fade-in-section"><svg width="100" height="20" viewBox="0 0 100 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="mx-auto"><path d="M5 10 Q 25 2, 50 10 T 95 10" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round"/></svg></div>
+         
+         <section id="slide-8" class="mb-12 px-4 fade-in-section">
+            <h2 class="text-3xl md:text-4xl text-center mb-8 flex items-center justify-center gap-3" style="color: #1e3a8a;"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/></svg>Un Vistazo al Génesis: Las Raíces del Conflicto</h2>
+            <div class="bg-white p-8 rounded-lg shadow-xl"><p class="drop-cap text-lg leading-relaxed mb-8">La historia de Jacob y Esaú no nace en un vacío. Es la continuación de una tensión familiar que comenzó una generación antes, con su abuelo Abraham. Una historia de promesas divinas y soluciones humanas, de fe y de impaciencia.</p><div class="flex flex-col items-center"><div class="mindmap-center mb-8">ABRAHAM <br/> El Patriarca</div><div class="w-full grid grid-cols-1 md:grid-cols-2 gap-8"><div class="mindmap-branch"><h4 class="text-2xl font-bold mb-2">SARA</h4><p class="mb-4">Esposa de Abraham. Estéril, representa la <strong class="text-blue-700">promesa esperada</strong>.</p><div class="border-t-2 border-blue-200 pt-4"><h4 class="text-2xl font-bold mb-2">ISAAC</h4><p>Hijo de la promesa, nacido milagrosamente.</p></div></div><div class="mindmap-branch"><h4 class="text-2xl font-bold mb-2">AGAR</h4><p class="mb-4">Sierva egipcia. Representa la <strong class="text-blue-700">solución humana</strong>.</p><div class="border-t-2 border-blue-200 pt-4"><h4 class="text-2xl font-bold mb-2">ISMAEL</h4><p>Primer hijo de Abraham.</p></div></div></div><div class="mt-8 text-center text-lg italic text-stone-600 max-w-2xl"><p>Esta tensión entre la promesa de Dios (Isaac) y la solución humana (Ismael) generó el primer gran conflicto familiar, un eco que resonará en la siguiente generación.</p></div></div></div>
+            <div class="text-center mt-12"><button data-target="#slide-9" class="advance-btn bg-amber-600 text-white rounded-full p-4 hover:bg-amber-700 transition shadow-lg animate-bounce"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button></div>
+         </section>
+        
+        <section id="slide-9" class="mb-12 px-4 fade-in-section">
+            <h2 class="text-3xl md:text-4xl text-center mb-6 brand-text flex items-center justify-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>El Origen de los Escombros: La Primera Grieta</h2>
+            <div class="bg-white p-8 rounded-lg shadow-xl text-lg leading-relaxed space-y-4"><p class="drop-cap">Todo escombro tiene un origen. Una primera grieta en el cimiento de una relación. Para Jacob y Esaú, esa grieta se abrió con un engaño que robó una identidad y un futuro.</p><p><strong class="text-red-700">El dolor de Esaú:</strong> Fue una traición familiar profunda. Un escombro pesado y doloroso cayó sobre su corazón.</p><p><strong class="text-blue-700">La carga de Jacob:</strong> Vivió con miedo y culpa. Tuvo que huir, sabiendo que su hermano quería matarlo. La bendición le costó su hogar y su familia.</p></div><div class="mt-6 bg-amber-50 rounded-lg shadow-md"><details><summary class="p-4 cursor-pointer font-bold text-amber-800 flex justify-between items-center">Leer Texto Bíblico: Génesis 25:19-34 (NTV)<span class="arrow-down transition-transform duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></span></summary><div class="p-4 border-t border-amber-200 text-stone-600"><p class="italic leading-relaxed">Isaac le rogó al Señor en favor de su esposa... y Rebeca quedó embarazada de mellizos... El primer bebé que nació era pelirrojo... lo llamaron Esaú... nació el otro bebé, con su mano agarrada del talón de Esaú... lo llamaron Jacob... Un día, mientras Jacob preparaba un guiso, Esaú llegó exhausto... —¡Dame un poco de ese guiso rojo!... —Muy bien —respondió Jacob—, pero dame a cambio tus derechos de hijo mayor... Así demostró Esaú que no le importaban sus derechos de hijo mayor.</p></div></details></div><div class="reflection-card p-6 mt-8 rounded-lg"><h3 class="text-xl font-bold text-amber-800 mb-2 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>Pregunta de Reflexión #1</h3><p class="text-lg">¿Cuál fue ese "plato de lentejas" en tu vida? ¿Qué herida, engaño o traición depositó los primeros escombros en tu corazón?</p></div>
+             <div class="text-center mt-12"><button data-target="#slide-10" class="advance-btn bg-amber-600 text-white rounded-full p-4 hover:bg-amber-700 transition shadow-lg animate-bounce"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button></div>
+        </section>
+
+        <section id="slide-10" class="mb-12 px-4 fade-in-section">
+            <h2 class="text-3xl md:text-4xl text-center mb-6 brand-text flex items-center justify-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path d="M11 17a1 1 0 001.447.894l4-2A1 1 0 0017 15V5a1 1 0 00-1.447-.894l-4 2A1 1 0 0011 7v10zM4 17a1 1 0 001.447.894l4-2A1 1 0 0010 15V5a1 1 0 00-1.447-.894l-4 2A1 1 0 004 7v10z" /></svg>Construyendo Muros Ladrillo a Ladrillo</h2>
+            <div class="bg-white p-8 rounded-lg shadow-xl text-lg leading-relaxed space-y-6"><p class="drop-cap">Una vez que la grieta aparece, comenzamos a construir muros sobre ella, ladrillo por ladrillo, con los materiales del orgullo y las excusas.</p><div><h3 class="text-2xl font-bold mb-2">Los Paradigmas (Nuestras "Verdades")</h3><p><strong class="text-red-700">Paradigma de Esaú:</strong> "No se puede confiar en nadie. Para conseguir lo que quieres, tienes que ser fuerte y tomarlo".</p><p><strong class="text-blue-700">Paradigma de Jacob:</strong> "Tengo que luchar y engañar para conseguir lo que es mío. Debo 'ayudar' a Dios con mis propias fuerzas".</p></div><div><h3 class="text-2xl font-bold mb-2">El Ego y el Orgullo</h3><p>El orgullo de Esaú le impedía ver su propia falta y su dolor se convirtió en un deseo de venganza. El ego de Jacob lo mantuvo huyendo por años, acumulando riquezas para justificar la bendición que robó.</p></div></div><div class="mt-6 bg-amber-50 rounded-lg shadow-md"><details><summary class="p-4 cursor-pointer font-bold text-amber-800 flex justify-between items-center">Leer Texto Bíblico: Génesis 27:1-40 (NTV)<span class="arrow-down transition-transform duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></span></summary><div class="p-4 border-t border-amber-200 text-stone-600"><p class="italic leading-relaxed">...Rebeca oyó lo que Isaac le había dicho... y enseguida le dijo a su hijo Jacob: "...ve al rebaño y tráeme dos de los mejores cabritos... y te dará a ti la bendición". ... —¿Quién eres, hijo mío? —preguntó Isaac. —Soy Esaú, tu hijo mayor —contestó Jacob—. ... Cuando Isaac olió el aroma de la ropa, finalmente lo bendijo... Cuando Esaú oyó las palabras de su padre, lanzó un grito fuerte y amargo. —¡Oh padre mío, bendíceme también a mí! —suplicó.</p></div></details></div><div class="reflection-card p-6 mt-8 rounded-lg"><h3 class="text-xl font-bold text-amber-800 mb-2 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>Pregunta de Reflexión #2</h3><p class="text-lg">¿Qué 'verdades' has construido alrededor de tu dolor? ¿De qué manera tu orgullo te impide dar el primer paso?</p></div>
+             <div class="text-center mt-12"><button data-target="#slide-11" class="advance-btn bg-amber-600 text-white rounded-full p-4 hover:bg-amber-700 transition shadow-lg animate-bounce"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button></div>
+        </section>
+
+        <section id="slide-11" class="mb-12 px-4 fade-in-section">
+             <h2 class="text-3xl md:text-4xl text-center mb-6 brand-text flex items-center justify-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path d="M10 3.5a1.5 1.5 0 013 0V4a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a1 1 0 100 2h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-.5a1.5 1.5 0 00-3 0v.5a1 1 0 01-1 1H6a1 1 0 01-1-1v-3a1 1 0 00-1-1H3a1 1 0 01-1-1V6a1 1 0 011-1h3a1 1 0 001-1v-.5a1.5 1.5 0 013 0z" /></svg>La Noche del Quebrantamiento</h2>
+             <div class="bg-white p-8 rounded-lg shadow-xl text-lg leading-relaxed space-y-4"><p class="drop-cap">Para que los muros caigan, a veces se necesita un terremoto espiritual. Para Jacob, ese terremoto tuvo un nombre: Peniel.</p><p><strong class="brand-text">El Quebrantamiento del Ego:</strong> El ángel lo deja cojo... Su fuerza humana es quebrada.</p><p><strong class="brand-text">Una Nueva Identidad:</strong> Dios le cambia el nombre de Jacob a Israel... Su identidad ya no se basaría en su pasado.</p></div>
+              <div class="mt-6 space-y-4"><div class="bg-amber-50 rounded-lg shadow-md"><details><summary class="p-4 cursor-pointer font-bold text-amber-800 flex justify-between items-center">Contexto: El Engañador es Engañado (Génesis 29:16-19 NTV)<span class="arrow-down transition-transform duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></span></summary><div class="p-4 border-t border-amber-200 text-stone-600"><p class="italic leading-relaxed">Labán tenía dos hijas... Jacob estaba enamorado de Raquel. Por eso dijo: —Trabajaré para ti siete años si me das a Raquel, tu hija menor, por esposa... Así que Jacob trabajó siete años para obtener a Raquel, pero ese tiempo le pareció unos pocos días, porque la amaba mucho.</p></div></details></div><div class="bg-amber-50 rounded-lg shadow-md"><details><summary class="p-4 cursor-pointer font-bold text-amber-800 flex justify-between items-center">La Lucha Decisiva (Génesis 32:21-28 NTV)<span class="arrow-down transition-transform duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></span></summary><div class="p-4 border-t border-amber-200 text-stone-600"><p class="italic leading-relaxed">Durante la noche, Jacob se quedó solo, y un hombre vino y luchó con él hasta el amanecer... tocó la cadera de Jacob y la dislocó... —No te soltaré hasta que me bendigas... —Tu nombre ya no será Jacob —le dijo el hombre—. De ahora en adelante, serás llamado Israel, porque has luchado con Dios y con los hombres, y has vencido.</p></div></details></div></div><div class="reflection-card p-6 mt-8 rounded-lg"><h3 class="text-xl font-bold text-amber-800 mb-2 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>Pregunta de Reflexión #3</h3><p class="text-lg">¿Estás luchando con Dios? ¿Qué área de tu vida, qué orgullo o autosuficiencia necesita ser 'quebrantada' para que puedas avanzar?</p></div>
+             <div class="text-center mt-12"><button data-target="#slide-12" class="advance-btn bg-amber-600 text-white rounded-full p-4 hover:bg-amber-700 transition shadow-lg animate-bounce"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button></div>
+        </section>
+
+        <section id="slide-12" class="mb-12 px-4 fade-in-section">
+            <h2 class="text-3xl md:text-4xl text-center mb-6 brand-text flex items-center justify-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z" /><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.022 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" /></svg>El Abrazo que Demuele Muros</h2>
+            <div class="bg-white p-8 rounded-lg shadow-xl text-lg leading-relaxed space-y-4"><p class="drop-cap">Después del quebrantamiento, viene la sanidad. Después de la noche, el amanecer.</p><blockquote class="text-2xl italic text-center text-amber-800 border-l-4 border-amber-800 pl-4 my-6">"¡Pero Esaú corrió a su encuentro y lo abrazó! Se echó sobre su cuello y lo besó. Y ambos lloraron."<cite class="block text-right not-italic text-lg mt-2 font-bold">- Génesis 33:4 (NTV) -</cite></blockquote><p>No hubo reproches. No hubo venganza. Solo un abrazo que removió 20 años de escombros. Dios había trabajado en ambos corazones. El perdón fue un milagro de dos vías.</p></div>
+            <div class="mt-6 space-y-4">
+                 <div class="bg-amber-50 rounded-lg shadow-md"><details><summary class="p-4 cursor-pointer font-bold text-amber-800 flex justify-between items-center">El Mensaje Antes del Encuentro (Génesis 32:3-6 NTV)<span class="arrow-down transition-transform duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></span></summary><div class="p-4 border-t border-amber-200 text-stone-600"><p class="italic leading-relaxed">Jacob envió mensajeros... a su hermano Esaú... con la esperanza de que me recibas con bondad... los mensajeros regresaron...: —Nos encontramos con tu hermano Esaú, ¡y viene en camino a recibirte con cuatrocientos hombres!</p></div></details></div>
+                 <div class="bg-amber-50 rounded-lg shadow-md"><details><summary class="p-4 cursor-pointer font-bold text-amber-800 flex justify-between items-center">El Encuentro (Génesis 33:1-6 NTV)<span class="arrow-down transition-transform duration-300"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></span></summary><div class="p-4 border-t border-amber-200 text-stone-600"><p class="italic leading-relaxed">Luego Jacob alzó la vista y vio que Esaú se acercaba... él se adelantó y se inclinó hasta el suelo siete veces... ¡Pero Esaú corrió a su encuentro y lo abrazó! Se echó sobre su cuello y lo besó. Y ambos lloraron.</p></div></details></div>
+            </div>
+            <div class="reflection-card p-6 mt-8 rounded-lg"><h3 class="text-xl font-bold text-amber-800 mb-2 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>Pregunta de Reflexión Final</h3><ol class="list-decimal list-inside text-lg space-y-2"><li><strong class="font-bold">¿A quién no has perdonado?</strong> ¿Qué escombros te impiden correr a abrazar a esa persona?</li><li><strong class="font-bold">¿Quién no te ha perdonado a ti?</strong> ¿Te has acercado con la humildad de Jacob, reconociendo tu falta?</li></ol></div>
+            <div class="text-center mt-12"><button data-target="#slide-13" class="advance-btn bg-amber-600 text-white rounded-full p-4 hover:bg-amber-700 transition shadow-lg animate-bounce"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg></button></div>
+        </section>
+        
+        <footer id="slide-13" class="text-center py-12 px-4 fade-in-section">
+             <h2 class="text-3xl md:text-4xl mb-8 brand-text flex items-center justify-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" /></svg>Es Tiempo de Reconstruir</h2>
+             <div class="text-xl leading-relaxed space-y-4 max-w-3xl mx-auto mb-10"><p class="font-bold text-2xl">El perdón no es olvidar. Es recordar sin dolor. Es liberar a un prisionero y descubrir que el prisionero eras tú.</p><p>Hoy, la invitación es a tomar la pala espiritual y permitir que Dios nos muestre los escombros que debemos quitar para reconstruir sobre la roca firme de su gracia.</p></div>
+             <div class="prayer-section text-center max-w-3xl mx-auto">
+                <h3 class="text-3xl font-bold mb-6 text-amber-400">Oración Final</h3>
+                <div class="space-y-6 text-xl">
+                    <p class="leading-relaxed">Señor Jesús, hoy miramos nuestro corazón y vemos los escombros. Reconocemos el dolor que hemos guardado y el orgullo que nos ha separado.</p>
+                    <p class="leading-relaxed">Te pedimos la valentía de Jacob para luchar contigo, rendir nuestro ego y ser quebrantados en nuestra autosuficiencia para poder acercarnos con humildad.</p>
+                    <p class="leading-relaxed">Danos la gracia de Esaú para correr hacia el abrazo que sana, y ayúdanos a perdonar como Tú nos has perdonado.</p>
+                    <p class="leading-relaxed">Espíritu Santo, sé nuestra fuerza para quitar cada piedra de amargura y reconstruye en nosotros puentes de paz y reconciliación.</p>
+                    <p class="font-bold text-amber-300 mt-6 text-2xl">Amén.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            sections.forEach(section => { observer.observe(section); });
+
+            const advanceButtons = document.querySelectorAll('.advance-btn');
+            advanceButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = button.dataset.target;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+
